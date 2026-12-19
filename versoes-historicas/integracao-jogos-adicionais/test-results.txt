@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: Mímica: segredo exclusivo do ator; TV e adversários não veem
+ok 1 - Mímica: segredo exclusivo do ator; TV e adversários não veem
+  ---
+  duration_ms: 2.478732
+  type: 'test'
+  ...
+# Subtest: Impostor: carta secreta individual e votação sem revelar antes do fim
+ok 2 - Impostor: carta secreta individual e votação sem revelar antes do fim
+  ---
+  duration_ms: 0.965608
+  type: 'test'
+  ...
+# Subtest: Telefone sem fio: cada jogador só recebe o último item de sua corrente
+ok 3 - Telefone sem fio: cada jogador só recebe o último item de sua corrente
+  ---
+  duration_ms: 0.683202
+  type: 'test'
+  ...
+# Subtest: comando idempotente não soma pontos de novo
+ok 4 - comando idempotente não soma pontos de novo
+  ---
+  duration_ms: 0.456279
+  type: 'test'
+  ...
+# Subtest: comandos tardios recusados mesmo se o celular estiver atrasado
+ok 5 - comandos tardios recusados mesmo se o celular estiver atrasado
+  ---
+  duration_ms: 0.331481
+  type: 'test'
+  ...
+# Subtest: TV e não integrantes não executam ações; adivinhador não recebe segredo
+ok 6 - TV e não integrantes não executam ações; adivinhador não recebe segredo
+  ---
+  duration_ms: 0.228214
+  type: 'test'
+  ...
+# Subtest: Desenho com payload inválido é bloqueado
+ok 7 - Desenho com payload inválido é bloqueado
+  ---
+  duration_ms: 2.169305
+  type: 'test'
+  ...
+# Subtest: Impostor: em empate, ninguém é condenado e o impostor vence
+ok 8 - Impostor: em empate, ninguém é condenado e o impostor vence
+  ---
+  duration_ms: 0.22518
+  type: 'test'
+  ...
+# Subtest: Impostor: adivinhar a palavra salva o impostor
+ok 9 - Impostor: adivinhar a palavra salva o impostor
+  ---
+  duration_ms: 1.053861
+  type: 'test'
+  ...
+# Subtest: Telefone: expirou -> registra respostas ausentes e avança
+ok 10 - Telefone: expirou -> registra respostas ausentes e avança
+  ---
+  duration_ms: 0.678845
+  type: 'test'
+  ...
+# Subtest: Fim de partida é controlado pelo anfitrião e não altera rodada antiga
+ok 11 - Fim de partida é controlado pelo anfitrião e não altera rodada antiga
+  ---
+  duration_ms: 0.269397
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 67.786186

@@ -4,9 +4,16 @@ Site oficial: https://bora-de-quiz.thiagowesleyy.chatgpt.site/
 
 ## Estado desta cópia
 
-Este repositório contém uma **cópia parcial dos arquivos JavaScript e CSS compilados e públicos** encontrados nas páginas dos sete jogos. Os arquivos estão em `publicacao-web/` e preservam os caminhos públicos de origem. O manifesto registra as páginas consultadas.
+Este repositório contém uma cópia parcial da publicação web e versões históricas de código. Os arquivos JavaScript e CSS compilados e públicos foram encontrados nas páginas dos sete jogos. Os arquivos estão em `publicacao-web/` e preservam os caminhos públicos de origem. O manifesto registra as páginas consultadas.
 
-**O código-fonte original e o servidor não foram exportados.** Esta cópia não inclui o banco completo de perguntas, APIs, persistência, sincronização multiplayer, configuração de implantação, aplicativos Android ou todos os recursos de mídia. Os arquivos compilados isolados não permitem executar o jogo completo.
+## Versões históricas recuperadas
+
+- `versoes-historicas/quiz-stop-desenho/` contém uma versão independente dos três jogos, com servidor Node.js e 26 perguntas demonstrativas.
+- `versoes-historicas/integracao-jogos-adicionais/` contém uma extensão histórica para Mímica, Impostor e Telefone sem Fio, com motor, interface e adaptadores. Ela exige integração ao projeto original.
+
+Esses pacotes vieram da biblioteca do ChatGPT. Não representam uma exportação confirmada da versão publicada no Sites.
+
+**O código-fonte integral e o servidor da publicação atual não foram exportados.** Esta cópia não inclui o banco completo de perguntas, APIs, persistência, sincronização multiplayer, configuração de implantação, aplicativos Android ou todos os recursos de mídia. Os arquivos compilados isolados não permitem executar o jogo completo.
 
 Para obter uma cópia integral e executável, é necessário exportar o projeto original do Sites, incluindo código-fonte, dependências declaradas, recursos, dados e configuração sem credenciais. Não inclua segredos no Git.
 
