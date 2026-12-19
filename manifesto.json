@@ -1,0 +1,16 @@
+{
+  "origem": "https://bora-de-quiz.thiagowesleyy.chatgpt.site",
+  "arquivos": 30,
+  "rotas_consultadas": [
+    "/",
+    "/quiz",
+    "/stop",
+    "/desenho",
+    "/cinema",
+    "/jogos/mimica",
+    "/jogos/impostor",
+    "/jogos/telefone",
+    "/historico"
+  ],
+  "referencias_nao_recuperadas": []
+}
