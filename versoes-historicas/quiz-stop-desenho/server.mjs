@@ -116,7 +116,7 @@ function send(res,status,json){res.writeHead(status,{'content-type':'application
 async function bodyJson(req){let chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;assert(size<160_000,'Requisição grande demais.',413);chunks.push(chunk);}let data={};try{data=JSON.parse(Buffer.concat(chunks).toString()||'{}');}catch{assert(false,'JSON inválido.');}return data;}
 export function createApp({file,port=3000}={}){
  const store=createStore(file);
- const server=createServer(async(req,res)=>{
+ const handler=async(req,res)=>{
   try{
    const url=new URL(req.url,'http://localhost');const pathname=url.pathname;
    if(pathname==='/api/room'&&req.method==='POST'){send(res,201,store.create());return;}
@@ -141,17 +141,19 @@ export function createApp({file,port=3000}={}){
    assert(existsSync(full),'Página não encontrada.',404);
    const ext=extname(full);res.writeHead(200,{'content-type':MIME[ext]||'application/octet-stream','cache-control':'no-cache'});res.end(readFileSync(full));
   }catch(e){if(!res.headersSent)send(res,e.status||500,{error:e.message||'Erro interno'});else res.end();}
- });
- return {server,store,listen:(host='0.0.0.0')=>new Promise(resolve=>server.listen(port,host,()=>resolve(server.address()))),close:()=>new Promise(resolve=>server.close(()=>{store.close();resolve();}))};
-}
-let bootedServer=null;
-function boot(){
-
- const portFlag=process.argv.indexOf('--port'), hostFlag=process.argv.indexOf('--host');
- const app=createApp({port:(portFlag>=0?Number(process.argv[portFlag+1]):0)||Number(process.env.PORT)||3000});app.listen(hostFlag>=0?process.argv[hostFlag+1]:'0.0.0.0').then(address=>{console.log(`\n🎮 Jogos Família pronto!\n   TV:      http://localhost:${address.port}\n   Celular: http://IP-DO-COMPUTADOR:${address.port}\n\nAbra a URL do computador na TV e use o endereço de rede nos celulares.\n`);});
- return app;
+ };
+ const server=createServer(handler);
+ return {server,store,handler,listen:(host='0.0.0.0')=>new Promise(resolve=>server.listen(port,host,()=>resolve(server.address()))),close:()=>new Promise(resolve=>server.close(()=>{store.close();resolve();}))};
 }
 const isMainRun=process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url);
-if(isMainRun||process.env.VERCEL){bootedServer=boot().server;}
-export default bootedServer;
+const needsBoot=isMainRun||!!process.env.VERCEL;
+const bootApp=needsBoot?createApp({port:(function(){const f=process.argv.indexOf('--port');return (f>=0?Number(process.argv[f+1]):0)||Number(process.env.PORT)||3000;})()}):null;
+if(bootApp&&!process.env.VERCEL){const h=process.argv.indexOf('--host');bootApp.listen(h>=0?process.argv[h+1]:'0.0.0.0').then(address=>{console.log(`
+🎮 Jogos Família pronto!
+   TV:      http://localhost:${address.port}
+   Celular: http://IP-DO-COMPUTADOR:${address.port}
+
+Abra a URL do computador na TV e use o endereço de rede nos celulares.
+`);});}
+export default bootApp?bootApp.handler:undefined;
 
