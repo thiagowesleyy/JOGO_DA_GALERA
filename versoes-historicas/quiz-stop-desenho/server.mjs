@@ -27,10 +27,11 @@ function rankings(room){return [...room.players].map(p=>({id:p.id,name:p.name,sc
 
 export function createStore(file=join(BASE,'data','rooms.json')) {
   let rooms = {};
-  try {rooms=JSON.parse(readFileSync(file,'utf8'));} catch (e){if(e.code!=='ENOENT') throw e;}
+  const persisted=file!==':memory:';
+  if(persisted){try {rooms=JSON.parse(readFileSync(file,'utf8'));} catch (e){if(e.code!=='ENOENT') throw e;}}
   let writer=null;
   const subscribers=new Map();
-  function save(){mkdirSync(dirname(file),{recursive:true});const tmp=file+'.tmp';writeFileSync(tmp,JSON.stringify(rooms,null,2));renameSync(tmp,file);}
+  function save(){if(!persisted)return;mkdirSync(dirname(file),{recursive:true});const tmp=file+'.tmp';writeFileSync(tmp,JSON.stringify(rooms,null,2));renameSync(tmp,file);}
   function saveSoon(){if(writer) clearTimeout(writer); writer=setTimeout(()=>{writer=null;save();},350);writer.unref?.();}
   function get(code){ const room=rooms[String(code||'').toUpperCase()]; assert(room,'Sala não encontrada.',404);return room; }
   function notify(room,immediate=false){if(immediate) save();else saveSoon();const str=`event: state\ndata: ${JSON.stringify(publicState(room))}\n\n`;for(const res of subscribers.get(room.code)||[]){try{res.write(str);}catch{}}}
@@ -147,7 +148,7 @@ export function createApp({file,port=3000}={}){
 }
 const isMainRun=process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url);
 const needsBoot=isMainRun||!!process.env.VERCEL;
-const bootApp=needsBoot?createApp({port:(function(){const f=process.argv.indexOf('--port');return (f>=0?Number(process.argv[f+1]):0)||Number(process.env.PORT)||3000;})()}):null;
+const bootApp=needsBoot?createApp({file:process.env.VERCEL?':memory:':undefined,port:(function(){const f=process.argv.indexOf('--port');return (f>=0?Number(process.argv[f+1]):0)||Number(process.env.PORT)||3000;})()}):null;
 if(bootApp&&!process.env.VERCEL){const h=process.argv.indexOf('--host');bootApp.listen(h>=0?process.argv[h+1]:'0.0.0.0').then(address=>{console.log(`
 🎮 Jogos Família pronto!
    TV:      http://localhost:${address.port}
