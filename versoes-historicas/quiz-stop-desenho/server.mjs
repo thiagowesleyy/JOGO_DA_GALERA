@@ -144,7 +144,14 @@ export function createApp({file,port=3000}={}){
  });
  return {server,store,listen:(host='0.0.0.0')=>new Promise(resolve=>server.listen(port,host,()=>resolve(server.address()))),close:()=>new Promise(resolve=>server.close(()=>{store.close();resolve();}))};
 }
-if(process.env.VERCEL||(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))){
+let bootedServer=null;
+function boot(){
+
  const portFlag=process.argv.indexOf('--port'), hostFlag=process.argv.indexOf('--host');
  const app=createApp({port:(portFlag>=0?Number(process.argv[portFlag+1]):0)||Number(process.env.PORT)||3000});app.listen(hostFlag>=0?process.argv[hostFlag+1]:'0.0.0.0').then(address=>{console.log(`\n🎮 Jogos Família pronto!\n   TV:      http://localhost:${address.port}\n   Celular: http://IP-DO-COMPUTADOR:${address.port}\n\nAbra a URL do computador na TV e use o endereço de rede nos celulares.\n`);});
+ return app;
 }
+const isMainRun=process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url);
+if(isMainRun||process.env.VERCEL){bootedServer=boot().server;}
+export default bootedServer;
+
