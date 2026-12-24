@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs';
-import { resolve, join, extname, dirname } from 'node:path';
+import { resolve, join, extname, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
 
@@ -135,14 +135,16 @@ export function createApp({file,port=3000}={}){
    assert(req.method==='GET','Método não permitido.',405);
    let assetPath=pathname==='/'?'/index.html':pathname;
    assert(!assetPath.includes('..')&&!assetPath.includes('\\'),'Arquivo inválido.',400);
-   const full=resolve(join(BASE,'public'),'.'+assetPath);assert(full.startsWith(resolve(join(BASE,'public'))+'/'),'Arquivo inválido.',400);
+   const publicDir=resolve(join(BASE,'public'));
+   const full=resolve(join(publicDir,'.'+assetPath));
+   assert(full===publicDir||full.startsWith(publicDir+sep),'Arquivo inválido.',400);
    assert(existsSync(full),'Página não encontrada.',404);
    const ext=extname(full);res.writeHead(200,{'content-type':MIME[ext]||'application/octet-stream','cache-control':'no-cache'});res.end(readFileSync(full));
   }catch(e){if(!res.headersSent)send(res,e.status||500,{error:e.message||'Erro interno'});else res.end();}
  });
  return {server,store,listen:(host='0.0.0.0')=>new Promise(resolve=>server.listen(port,host,()=>resolve(server.address()))),close:()=>new Promise(resolve=>server.close(()=>{store.close();resolve();}))};
 }
-if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+if(process.env.VERCEL||(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))){
  const portFlag=process.argv.indexOf('--port'), hostFlag=process.argv.indexOf('--host');
  const app=createApp({port:(portFlag>=0?Number(process.argv[portFlag+1]):0)||Number(process.env.PORT)||3000});app.listen(hostFlag>=0?process.argv[hostFlag+1]:'0.0.0.0').then(address=>{console.log(`\n🎮 Jogos Família pronto!\n   TV:      http://localhost:${address.port}\n   Celular: http://IP-DO-COMPUTADOR:${address.port}\n\nAbra a URL do computador na TV e use o endereço de rede nos celulares.\n`);});
 }
